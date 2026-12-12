@@ -18,14 +18,14 @@ module.exports = {
     nombre: 'hola-mundo-devops',
     descripcion:
       'Aplicación web "Hola Mundo" con CI/CD: cada push a GitHub instala dependencias, ejecuta las pruebas, publica la imagen en Docker Hub y despliega en Render.',
-    // Cambia TU_USUARIO por tu usuario real. Mientras diga TU_USUARIO, el enlace no se muestra.
     repositorio: 'https://github.com/Sandro-De-Los-Santos/Proyecto-Final-Devops',
     dockerhub: 'https://hub.docker.com/r/sandrod21/hola-mundo-devops',
     version: '1.0.0',
   },
   pasos: [
+    { titulo: 'Push a\nGitHub' },
     { titulo: 'Pruebas\nunitarias' },
     { titulo: 'Imagen en\nDocker Hub' },
-    { titulo: 'Deploy en\nRender' },
+    { titulo: 'En vivo en\nRender' },
   ],
 };

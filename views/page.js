@@ -4,6 +4,7 @@ const esc = (s) =>
 const isReal = (url) => url && !url.includes('TU_USUARIO');
 
 const ICONS = {
+  push: '<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
   check: '<polyline points="4 12 10 18 20 6"/>',
   box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
   upload: '<path d="M12 17V4M6 10l6-6 6 6"/><path d="M4 21h16"/>',
@@ -15,13 +16,13 @@ function renderPage(cfg, runtime) {
   const { estudiante: e, curso: c, examen: x, proyecto: p } = cfg;
   const sha = String(runtime.commit || 'local').slice(0, 7);
   const courseLabel = `${c.nivel} · ${c.asignatura}`;
-  const stepIcons = ['check', 'box', 'upload'];
+  const stepIcons = ['push', 'check', 'box', 'upload'];
 
   const steps = cfg.pasos
     .map(
       (s, i) => `
         <div class="stat">
-          <span class="ic">${icon(stepIcons[i % 3])}</span>
+          <span class="ic">${icon(stepIcons[i % 4])}</span>
           <span class="n">${String(i + 1).padStart(2, '0')}</span>
           <span class="t">${esc(s.titulo).replace(/\n/g, '<br>')}</span>
         </div>`
@@ -87,10 +88,11 @@ function renderPage(cfg, runtime) {
   .right { position: relative; z-index: 2; padding: 40px 0 40px 90px; align-self: stretch; display: flex; align-items: center; }
   .orb { position: absolute; z-index: 0; width: 800px; height: 800px; border-radius: 50%; background: var(--blue); right: -190px; top: 50%; transform: translateY(-50%); }
   .stats { position: relative; z-index: 3; color: #fff; width: 100%; }
-  .stat { display: flex; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 3px solid rgba(255,255,255,.35); }
+  .stats-title { font-size: .85rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; padding-bottom: 16px; border-bottom: 3px solid rgba(255,255,255,.35); }
+  .stat { display: flex; align-items: center; gap: 22px; padding: 16px 0; border-bottom: 3px solid rgba(255,255,255,.35); }
   .stat:last-child { border-bottom: 0; }
-  .ic { flex: none; width: 66px; height: 66px; border-radius: 50%; background: #fff; color: var(--blue); display: grid; place-items: center; }
-  .n { font-size: 4.2rem; font-weight: 900; line-height: 1; letter-spacing: -.05em; }
+  .ic { flex: none; width: 60px; height: 60px; border-radius: 50%; background: #fff; color: var(--blue); display: grid; place-items: center; }
+  .n { font-size: 3.6rem; font-weight: 900; line-height: 1; letter-spacing: -.05em; }
   .t { font-weight: 800; font-size: 1.1rem; line-height: 1.2; }
 
   /* Formas decorativas */
@@ -142,7 +144,10 @@ function renderPage(cfg, runtime) {
 
     <div class="right">
       <div class="orb"></div>
-      <div class="stats">${steps}</div>
+      <div class="stats">
+        <p class="stats-title">Pipeline CI/CD &middot; GitHub Actions</p>
+        ${steps}
+      </div>
     </div>
   </div>
 </main>
