@@ -97,7 +97,6 @@ function renderPage(cfg, runtime) {
 
   /* Formas decorativas */
   .deco { position: absolute; z-index: 1; }
-  .ring { width: 140px; height: 140px; border: 4px solid var(--ink); border-radius: 50%; top: 22px; left: 51%; z-index: 4; }
   .dot { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); top: 46px; right: 5%; z-index: 4; }
   .corner { right: 0; bottom: 0; width: 420px; height: 300px; background: var(--ink); clip-path: polygon(100% 0, 100% 100%, 0 100%); z-index: 4; }
   .sq { width: 46px; height: 46px; background: var(--blue); transform: rotate(18deg); right: 5%; bottom: 72px; z-index: 5; }
@@ -107,7 +106,7 @@ function renderPage(cfg, runtime) {
   @media (max-width: 980px) {
     .hero, .wrap { min-height: 0; }
     .wrap { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 130px; }
-    .orb, .ring, .ring-b, .tri-b, .dot { display: none; }
+    .orb, .ring-b, .tri-b, .dot { display: none; }
     .right { margin-top: 34px; padding: 6px 26px; background: var(--blue); border-radius: 28px; }
     .n { font-size: 3.2rem; }
     .corner { width: 220px; height: 150px; }
@@ -117,7 +116,6 @@ function renderPage(cfg, runtime) {
 </head>
 <body>
 <main class="hero">
-  <span class="deco ring"></span>
   <span class="deco dot"></span>
   <span class="deco corner"></span>
   <span class="deco sq"></span>
